@@ -12,3 +12,4 @@ C:\Users\Александр\Documents\Practice_14_OOP_BORISOV\src\PatternApp\obj
 C:\Users\Александр\Documents\Practice_14_OOP_BORISOV\src\PatternApp\obj\Debug\net10.0\PatternApp.pdb
 C:\Users\Александр\Documents\Practice_14_OOP_BORISOV\src\PatternApp\obj\Debug\net10.0\PatternApp.genruntimeconfig.cache
 C:\Users\Александр\Documents\Practice_14_OOP_BORISOV\src\PatternApp\obj\Debug\net10.0\ref\PatternApp.dll
+C:\Users\Александр\Documents\Practice_14_OOP_BORISOV\src\PatternApp\obj\Debug\net10.0\PatternApp.sourcelink.json
