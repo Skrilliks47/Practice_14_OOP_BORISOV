@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PatternApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fd8600859d5d987226abfc4bfbb68f7aec2bc0c5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4cb766857490e467e44c5589ca80be1564468cee")]
 [assembly: System.Reflection.AssemblyProductAttribute("PatternApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PatternApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

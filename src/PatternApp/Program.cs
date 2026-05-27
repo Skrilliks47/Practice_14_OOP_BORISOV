@@ -4,83 +4,47 @@ class Program
 {
     static void Main()
     {
-        Console.WriteLine("=== Паттерн типов (Type Pattern) ===\n");
+        Console.WriteLine("=== Паттерн свойств (Property Pattern) ===\n");
         
-        Employee emp1 = new Employee { Name = "Иван" };
-        Employee emp2 = new Manager { Name = "Анна", IsOnVacation = false };
-        Employee emp3 = new Manager { Name = "Ольга", IsOnVacation = true };
+        Person user1 = new Person { Name = "John", Language = "english", Status = "user" };
+        Person user2 = new Person { Name = "Hans", Language = "german", Status = "admin" };
+        Person user3 = new Person { Name = "Pierre", Language = "french", Status = "user" };
+        Person user4 = new Person { Name = "Pablo", Language = "spanish", Status = "user" };
         
-        UseEmployee(emp1);
-        UseEmployee(emp2);
-        UseEmployee(emp3);
+        Console.WriteLine(SayHello(user1));
+        Console.WriteLine(SayHello(user2));
+        Console.WriteLine(SayHello(user3));
+        Console.WriteLine(SayHello(user4));
+        Console.WriteLine(SayHello(null));
         
-        // Constant pattern
-        Console.WriteLine("\n=== Constant pattern ===");
-        CheckNumber(5);
-        CheckNumber(0);
-        CheckNumber(-3);
-        
-        // Null check
-        Console.WriteLine("\n=== Null check ===");
-        Employee emp4 = null;
-        UseEmployee(emp4);
-        
-        // Switch with when
-        Console.WriteLine("\n=== Switch with when ===");
-        ProcessManager(emp2);
-        ProcessManager(emp3);
+        Console.WriteLine("\n=== Switch expression ===");
+        Console.WriteLine(GetMessage(user1));
+        Console.WriteLine(GetMessage(user2));
+        Console.WriteLine(GetMessage(user3));
+        Console.WriteLine(GetMessage(user4));
+        Console.WriteLine(GetMessage(null));
     }
     
-    static void UseEmployee(Employee emp)
+    static string SayHello(Person p)
     {
-        // type pattern
-        if (emp is Manager manager && !manager.IsOnVacation)
-        {
-            Console.WriteLine($"{manager.Name} - менеджер, не в отпуске");
-            manager.HoldMeeting();
-        }
-        else if (emp is Employee employee)
-        {
-            Console.WriteLine($"{employee.Name} - обычный сотрудник");
-            employee.Work();
-        }
+        if (p is Person { Language: "english" })
+            return $"Hello, {p.Name}!";
+        else if (p is Person { Language: "german", Status: "admin" })
+            return $"Hallo, admin {p.Name}!";
+        else if (p is Person { Language: "french" })
+            return $"Salut, {p.Name}!";
+        else if (p is not null)
+            return $"Привет, {p.Name}! (язык не определён)";
         else
-        {
-            Console.WriteLine("Объект null");
-        }
+            return "Объект null";
     }
     
-    static void CheckNumber(int number)
+    static string GetMessage(Person p) => p switch
     {
-        // constant pattern
-        if (number is 0)
-        {
-            Console.WriteLine("Число равно нулю");
-        }
-        else if (number > 0)
-        {
-            Console.WriteLine($"Число {number} положительное");
-        }
-        else
-        {
-            Console.WriteLine($"Число {number} отрицательное");
-        }
-    }
-    
-    static void ProcessManager(Employee emp)
-    {
-        switch (emp)
-        {
-            case Manager m when !m.IsOnVacation:
-                Console.WriteLine($"{m.Name} работает");
-                m.HoldMeeting();
-                break;
-            case Manager m when m.IsOnVacation:
-                Console.WriteLine($"{m.Name} в отпуске");
-                break;
-            default:
-                Console.WriteLine("Не менеджер");
-                break;
-        }
-    }
+        { Language: "english" } => $"Hello, {p?.Name}!",
+        { Language: "german", Status: "admin" } => $"Hallo, admin {p?.Name}!",
+        { Language: "french" } => $"Salut, {p?.Name}!",
+        { } => $"Привет, {p?.Name}!",
+        null => "null"
+    };
 }
