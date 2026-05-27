@@ -1,0 +1,14 @@
+C:\Users\Александр\Documents\Practice_14_OOP_BORISOV\src\PatternApp\bin\Debug\net10.0\PatternApp.exe
+C:\Users\Александр\Documents\Practice_14_OOP_BORISOV\src\PatternApp\bin\Debug\net10.0\PatternApp.deps.json
+C:\Users\Александр\Documents\Practice_14_OOP_BORISOV\src\PatternApp\bin\Debug\net10.0\PatternApp.runtimeconfig.json
+C:\Users\Александр\Documents\Practice_14_OOP_BORISOV\src\PatternApp\bin\Debug\net10.0\PatternApp.dll
+C:\Users\Александр\Documents\Practice_14_OOP_BORISOV\src\PatternApp\bin\Debug\net10.0\PatternApp.pdb
+C:\Users\Александр\Documents\Practice_14_OOP_BORISOV\src\PatternApp\obj\Debug\net10.0\PatternApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Александр\Documents\Practice_14_OOP_BORISOV\src\PatternApp\obj\Debug\net10.0\PatternApp.AssemblyInfoInputs.cache
+C:\Users\Александр\Documents\Practice_14_OOP_BORISOV\src\PatternApp\obj\Debug\net10.0\PatternApp.AssemblyInfo.cs
+C:\Users\Александр\Documents\Practice_14_OOP_BORISOV\src\PatternApp\obj\Debug\net10.0\PatternApp.csproj.CoreCompileInputs.cache
+C:\Users\Александр\Documents\Practice_14_OOP_BORISOV\src\PatternApp\obj\Debug\net10.0\PatternApp.dll
+C:\Users\Александр\Documents\Practice_14_OOP_BORISOV\src\PatternApp\obj\Debug\net10.0\refint\PatternApp.dll
+C:\Users\Александр\Documents\Practice_14_OOP_BORISOV\src\PatternApp\obj\Debug\net10.0\PatternApp.pdb
+C:\Users\Александр\Documents\Practice_14_OOP_BORISOV\src\PatternApp\obj\Debug\net10.0\PatternApp.genruntimeconfig.cache
+C:\Users\Александр\Documents\Practice_14_OOP_BORISOV\src\PatternApp\obj\Debug\net10.0\ref\PatternApp.dll
