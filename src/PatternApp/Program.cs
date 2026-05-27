@@ -1,50 +1,35 @@
-﻿using PatternApp;
-
-class Program
+﻿class Program
 {
     static void Main()
     {
-        Console.WriteLine("=== Паттерн свойств (Property Pattern) ===\n");
-        
-        Person user1 = new Person { Name = "John", Language = "english", Status = "user" };
-        Person user2 = new Person { Name = "Hans", Language = "german", Status = "admin" };
-        Person user3 = new Person { Name = "Pierre", Language = "french", Status = "user" };
-        Person user4 = new Person { Name = "Pablo", Language = "spanish", Status = "user" };
-        
-        Console.WriteLine(SayHello(user1));
-        Console.WriteLine(SayHello(user2));
-        Console.WriteLine(SayHello(user3));
-        Console.WriteLine(SayHello(user4));
-        Console.WriteLine(SayHello(null));
-        
-        Console.WriteLine("\n=== Switch expression ===");
-        Console.WriteLine(GetMessage(user1));
-        Console.WriteLine(GetMessage(user2));
-        Console.WriteLine(GetMessage(user3));
-        Console.WriteLine(GetMessage(user4));
-        Console.WriteLine(GetMessage(null));
+        // Вызов метода
+        TuplePatternDemo();
     }
     
-    static string SayHello(Person p)
+    static void TuplePatternDemo()
     {
-        if (p is Person { Language: "english" })
-            return $"Hello, {p.Name}!";
-        else if (p is Person { Language: "german", Status: "admin" })
-            return $"Hallo, admin {p.Name}!";
-        else if (p is Person { Language: "french" })
-            return $"Salut, {p.Name}!";
-        else if (p is not null)
-            return $"Привет, {p.Name}! (язык не определён)";
-        else
-            return "Объект null";
+        Console.WriteLine("=== Паттерны кортежей (Tuple Pattern) ===\n");
+        
+        Console.WriteLine(GetWelcome("english", "morning"));
+        Console.WriteLine(GetWelcome("english", "evening"));
+        Console.WriteLine(GetWelcome("german", "morning"));
+        Console.WriteLine(GetWelcome("german", "evening"));
+        Console.WriteLine(GetWelcome("french", "morning"));
+        Console.WriteLine(GetWelcome("french", "evening"));
+        Console.WriteLine(GetWelcome("russian", "morning"));
+        Console.WriteLine(GetWelcome("russian", "afternoon"));
     }
     
-    static string GetMessage(Person p) => p switch
+    static string GetWelcome(string lang, string daytime) => (lang, daytime) switch
     {
-        { Language: "english" } => $"Hello, {p?.Name}!",
-        { Language: "german", Status: "admin" } => $"Hallo, admin {p?.Name}!",
-        { Language: "french" } => $"Salut, {p?.Name}!",
-        { } => $"Привет, {p?.Name}!",
-        null => "null"
+        ("english", "morning") => "Good morning!",
+        ("english", "evening") => "Good evening!",
+        ("german", "morning") => "Guten Morgen!",
+        ("german", "evening") => "Guten Abend!",
+        ("french", "morning") => "Bonjour!",
+        ("french", "evening") => "Bonsoir!",
+        (_, "morning") => "Доброе утро!",
+        (_, "evening") => "Добрый вечер!",
+        _ => "Добрый день!"
     };
 }
